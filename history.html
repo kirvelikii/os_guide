@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История развития операционных систем | OS Guide</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Основные стили страницы истории */
+        :root {
+            --neon-green: #06f6b2;
+            --dark-bg: #2c3e50;
+            --card-bg: rgba(44, 62, 80, 0.7);
+        }
+        
+        .history-intro { 
+            margin: 30px 0; 
+        }
+        
+        .intro-card {
+            background: rgba(44, 62, 80, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(6, 246, 178, 0.3);
+            text-align: center;
+        }
+        
+        .intro-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Таймлайн */
+        .timeline-section { 
+            position: relative; 
+            margin: 50px 0; 
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(6, 246, 178, 0.1), var(--neon-green), rgba(6, 246, 178, 0.1));
+            box-shadow: 0 0 15px var(--neon-green);
+            z-index: 1;
+        }
+        
+        .timeline-items { 
+            position: relative; 
+            z-index: 2; 
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 60px 0;
+            position: relative;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:hover { 
+            transform: scale(1.02) translateY(0) !important; 
+        }
+        
+        .timeline-item:nth-child(odd) { 
+            flex-direction: row; 
+        }
+        
+        .timeline-item:nth-child(even) { 
+            flex-direction: row-reverse; 
+        }
+        
+        .timeline-year {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 0 20px var(--neon-green);
+            z-index: 2;
+            min-width: 120px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-year::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year::after { 
+            right: -30px; 
+            transform: translateY(-50%); 
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year::after { 
+            left: -30px; 
+            transform: translateY(-50%); 
+        }
+        
+        .timeline-content {
+            background: rgba(44, 62, 80, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            width: 400px;
+            margin: 0 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(6, 246, 178, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-green), transparent);
+        }
+        
+        .timeline-content h3 {
+            color: var(--neon-green);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timeline-content p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Кнопки */
+        .btn {
+            background: linear-gradient(45deg, var(--dark-bg), var(--neon-green));
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(6, 246, 178, 0.3);
+        }
+
+        /* Диалоговое окно (всплывающее окно) - ИСПРАВЛЕНО: всегда по центру */
+        dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            border: 3px solid var(--neon-green);
+            border-radius: 20px;
+            padding: 0;
+            background: rgba(44, 62, 80, 0.98);
+            color: white;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        dialog[open] {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            border-bottom: 2px solid rgba(6, 246, 178, 0.3);
+            background: rgba(6, 246, 178, 0.1);
+        }
+        
+        .detail-header h2 {
+            color: var(--neon-green);
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        .close-detail {
+            background: none;
+            border: none;
+            color: var(--neon-green);
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .close-detail:hover {
+            background: rgba(6, 246, 178, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .detail-content {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+        
+        .detail-content::-webkit-scrollbar { 
+            width: 8px; 
+        }
+        
+        .detail-content::-webkit-scrollbar-track { 
+            background: rgba(0, 0, 0, 0.2); 
+            border-radius: 4px; 
+        }
+        
+        .detail-content::-webkit-scrollbar-thumb { 
+            background: var(--neon-green); 
+            border-radius: 4px; 
+        }
+        
+        .detail-content h3 { 
+            color: var(--neon-green); 
+            margin: 25px 0 15px; 
+            font-size: 1.4em; 
+        }
+        
+        .detail-content p { 
+            color: rgba(255, 255, 255, 0.9); 
+            line-height: 1.7; 
+            margin-bottom: 20px; 
+        }
+        
+        .interesting-facts {
+            background: rgba(6, 246, 178, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--neon-green);
+        }
+        
+        .interesting-facts h4 {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .facts-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .facts-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .facts-list li:before { 
+            content: '💡'; 
+            font-size: 1.2em; 
+            color: var(--neon-green); 
+        }
+        
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .spec-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(6, 246, 178, 0.2);
+        }
+        
+        .spec-value { 
+            display: block; 
+            font-size: 1.8em; 
+            color: var(--neon-green); 
+            font-weight: bold; 
+            margin-bottom: 5px; 
+        }
+        
+        .spec-label { 
+            font-size: 0.9em; 
+            color: rgba(255, 255, 255, 0.7); 
+        }
+
+        /* Эволюция интерфейсов */
+        .evolution-section { 
+            margin: 80px 0; 
+        }
+        
+        .interface-evolution {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .interface-card {
+            background: rgba(44, 62, 80, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .interface-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 15px 30px rgba(6, 246, 178, 0.2);
+        }
+        
+        .interface-card h3 {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .interface-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+        
+        .terminal-simulation, .gui-simulation, .touch-simulation {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(6, 246, 178, 0.2);
+        }
+        
+        .terminal-simulation {
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            font-size: 1.2em;
+            text-shadow: 0 0 5px #00ff00;
+        }
+        
+        .gui-simulation {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .window {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            color: white;
+            width: 100%;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .touch-simulation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Ключевые разработчики - ИСПРАВЛЕНО: прямая вставка изображений */
+        .developers-section { 
+            margin: 80px 0; 
+        }
+        
+        .developers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .developer-card {
+            background: rgba(44, 62, 80, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .developer-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 15px 30px rgba(6, 246, 178, 0.2);
+        }
+        
+        .developer-header {
+            background: rgba(6, 246, 178, 0.1);
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .developer-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 3px solid var(--neon-green);
+            overflow: hidden;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .developer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .developer-photo.fallback {
+            background: linear-gradient(135deg, var(--neon-green), #2c3e50);
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .developer-photo.fallback::after {
+            content: attr(data-initials);
+        }
+        
+        .developer-body { 
+            padding: 25px; 
+        }
+        
+        .developer-body ul { 
+            list-style: none; 
+            padding: 0; 
+        }
+        
+        .developer-body li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .developer-body li i { 
+            color: var(--neon-green); 
+            width: 20px; 
+        }
+        
+        .developer-body p {
+            margin-top: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        /* Исторические выводы */
+        .conclusion-section {
+            margin: 80px 0;
+        }
+        
+        .conclusion-card {
+            background: rgba(44, 62, 80, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(6, 246, 178, 0.3);
+            box-shadow: 0 0 30px rgba(6, 246, 178, 0.1);
+        }
+        
+        .conclusion-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .conclusion-content li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .conclusion-content li:before {
+            content: '✓';
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+        
+        .highlight {
+            color: var(--neon-green);
+            margin-top: 15px;
+            font-style: italic;
+            padding-left: 20px;
+            border-left: 4px solid var(--neon-green);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .timeline-line { left: 100px; }
+            .timeline-item { justify-content: flex-start; margin-left: 100px; }
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { flex-direction: row; }
+            .timeline-year::after { left: -30px !important; right: auto !important; }
+            .timeline-content { width: calc(100% - 140px); margin-left: 40px; }
+            dialog { width: 95%; max-width: 700px; }
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-line { left: 30px; }
+            .timeline-item { margin-left: 60px; }
+            .timeline-content { width: calc(100% - 70px); padding: 20px; }
+            .timeline-year { min-width: 90px; padding: 12px 20px; font-size: 1em; }
+            .interface-evolution, .developers-grid { grid-template-columns: 1fr; }
+            dialog { width: 98%; max-height: 90vh; }
+            .detail-header { padding: 20px; }
+            .detail-header h2 { font-size: 1.5em; }
+            .detail-content { padding: 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .timeline-line { left: 20px; }
+            .timeline-item { margin-left: 50px; }
+            .timeline-content { width: calc(100% - 60px); margin-left: 20px; }
+            .timeline-year { min-width: 70px; padding: 10px 15px; font-size: 0.9em; }
+            dialog { width: 98%; border-radius: 15px; }
+            .detail-header { padding: 15px; }
+            .detail-header h2 { font-size: 1.3em; }
+            .detail-content { padding: 15px; }
+            .detail-content h3 { font-size: 1.2em; }
+            .tech-specs { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" alt="Логотип">
+                <span>OS Guide</span>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="history.html" class="active">История</a></li>
+                    <li><a href="technologies.html">Технологии</a></li>
+                    <li><a href="comparison.html">Сравнение</a></li>
+                    <li><a href="future.html">Будущее</a></li>
+                </ul>
+            </nav>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <h1 id="main-title"><i class="fas fa-history"></i> История развития операционных систем</h1>
+        
+        <section class="history-intro">
+            <div class="intro-card">
+                <p>От первых примитивных систем управления мейнфреймами до современных интеллектуальных операционных систем — история развития ОС полна удивительных открытий, гениальных изобретений и ключевых моментов, определивших цифровую эпоху.</p>
+            </div>
+        </section>
+        
+        <section class="timeline-section" id="timelineSection">
+            <h2><i class="fas fa-timeline"></i> Хронология ключевых событий</h2>
+            
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-items">
+                    <!-- 1940-1950 -->
+                    <div class="timeline-item" data-year="1940">
+                        <div class="timeline-year">1940-1950</div>
+                        <div class="timeline-content">
+                            <h3><i class="fas fa-server"></i> Эра мейнфреймов</h3>
+                            <p>Первые компьютеры работали без операционных систем. Программы загружались с перфокарт и управлялись вручную операторами.</p>
+                            <button class="btn learn-more-btn" data-year="1940">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1956 -->
+                    <div class="timeline-item" data-year="1956">
+                        <div class="timeline-year">1956</div>
+                        <div class="timeline-content">
+                            <h3><i class="fas fa-cogs"></i> Первая ОС - GM-NAA I/O</h3>
+                            <p>Создана для IBM 704. Разработана General Motors и North American Aviation для автоматизации обработки пакетов заданий.</p>
+                            <button class="btn learn-more-btn" data-year="1956">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1964 -->
+                    <div class="timeline-item" data-year="1964">
+                        <div class="timeline-year">1964</div>
+                        <div class="timeline-content">
+                            <h3><i class="fas fa-desktop"></i> OS/360 от IBM</h3>
+                            <p>Первая ОС, которая могла работать на разных моделях компьютеров. Ввела понятие виртуальной памяти.</p>
+                            <button class="btn learn-more-btn" data-year="1964">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1969 -->
+                    <div class="timeline-item" data-year="1969">
+                        <div class="timeline-year">1969</div>
+                        <div class="timeline-content">
+                            <h3><i class="fab fa-linux"></i> Рождение UNIX</h3>
+                            <p>Кен Томпсон и Деннис Ритчи создали UNIX в Bell Labs. Написана на языке С, что обеспечило переносимость.</p>
+                            <button class="btn learn-more-btn" data-year="1969">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1973 -->
+                    <div class="timeline-item" data-year="1973">
+                        <div class="timeline-year">1973</div>
+                        <div class="timeline-content">
+                            <h3><i class="fas fa-network-wired"></i> Xerox Alto и GUI</h3>
+                            <p>Первый компьютер с графическим интерфейсом и мышью. Вдохновил создание Macintosh и Windows.</p>
+                            <button class="btn learn-more-btn" data-year="1973">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1981 -->
+                    <div class="timeline-item" data-year="1981">
+                        <div class="timeline-year">1981</div>
+                        <div class="timeline-content">
+                            <h3><i class="fas fa-laptop"></i> MS-DOS</h3>
+                            <p>Microsoft Disk Operating System для IBM PC. Командная строка стала стандартом для ПК на многие годы.</p>
+                            <button class="btn learn-more-btn" data-year="1981">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1984 -->
+                    <div class="timeline-item" data-year="1984">
+                        <div class="timeline-year">1984</div>
+                        <div class="timeline-content">
+                            <h3><i class="fab fa-apple"></i> Macintosh System 1</h3>
+                            <p>Первый массовый компьютер с графическим интерфейсом. Революция в удобстве использования.</p>
+                            <button class="btn learn-more-btn" data-year="1984">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1985 -->
+                    <div class="timeline-item" data-year="1985">
+                        <div class="timeline-year">1985</div>
+                        <div class="timeline-content">
+                            <h3><i class="fab fa-windows"></i> Windows 1.0</h3>
+                            <p>Первая версия Windows как графической оболочки для MS-DOS. Поддержка мыши и многозадачности.</p>
+                            <button class="btn learn-more-btn" data-year="1985">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1991 -->
+                    <div class="timeline-item" data-year="1991">
+                        <div class="timeline-year">1991</div>
+                        <div class="timeline-content">
+                            <h3><i class="fab fa-linux"></i> Рождение Linux</h3>
+                            <p>Студент Линус Торвальдс выпускает ядро Linux. Открытый исходный код изменил мир ПО.</p>
+                            <button class="btn learn-more-btn" data-year="1991">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 1995 -->
+                    <div class="timeline-item" data-year="1995">
+                        <div class="timeline-year">1995</div>
+                        <div class="timeline-content">
+                            <h3><i class="fab fa-windows"></i> Windows 95</h3>
+                            <p>Начало эры современных Windows. Кнопка "Пуск", панель задач, Plug and Play.</p>
+                            <button class="btn learn-more-btn" data-year="1995">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 2001 -->
+                    <div class="timeline-item" data-year="2001">
+                        <div class="timeline-year">2001</div>
+                        <div class="timeline-content">
+                            <h3><i class="fab fa-apple"></i> macOS X</h3>
+                            <p>Apple выпускает Mac OS X на базе NeXTSTEP и BSD. Сочетание стабильности UNIX и красоты Mac.</p>
+                            <button class="btn learn-more-btn" data-year="2001">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 2007 -->
+                    <div class="timeline-item" data-year="2007">
+                        <div class="timeline-year">2007</div>
+                        <div class="timeline-content">
+                            <h3><i class="fas fa-mobile-alt"></i> iOS и Android</h3>
+                            <p>Начало мобильной революции. Сенсорные интерфейсы стали новым стандартом взаимодействия.</p>
+                            <button class="btn learn-more-btn" data-year="2007">Подробнее</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 2015 -->
+                    <div class="timeline-item" data-year="2015">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-content">
+                            <h3><i class="fab fa-windows"></i> Windows 10</h3>
+                            <p>Универсальная платформа для ПК, планшетов, Xbox. Постоянные обновления и интеграция с облаком.</p>
+                            <button class="btn learn-more-btn" data-year="2015">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Диалоговое окно для деталей -->
+        <dialog id="timelineDialog" aria-labelledby="dialogTitle">
+            <div class="detail-header">
+                <h2 id="dialogTitle">Детальная информация</h2>
+                <form method="dialog">
+                    <button class="close-detail" aria-label="Закрыть окно">&times;</button>
+                </form>
+            </div>
+            <div class="detail-content" id="dialogContent">
+                <!-- Контент будет загружаться сюда динамически -->
+            </div>
+        </dialog>
+        
+        <section class="evolution-section" id="evolutionSection">
+            <h2><i class="fas fa-layer-group"></i> Эволюция интерфейсов</h2>
+            
+            <div class="interface-evolution">
+                <div class="interface-card" data-interface="cli">
+                    <h3><i class="fas fa-terminal"></i> Командная строка</h3>
+                    <p>1960-1980 годы. Интерфейс для профессионалов, требующий знания команд.</p>
+                    <div class="terminal-simulation">
+                        <div>
+                            <span style="color: #06f6b2">$</span> ls -la<br>
+                            <span style="color: #06f6b2">$</span> cd /home/user<br>
+                            <span style="color: #06f6b2">$</span> make install<br>
+                            <span style="color: #06f6b2">$</span> sudo reboot
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="interface-card" data-interface="gui">
+                    <h3><i class="fas fa-window-maximize"></i> Графический интерфейс</h3>
+                    <p>1980-2000 годы. Визуальные элементы, управление мышью, доступность для всех.</p>
+                    <div class="gui-simulation">
+                        <div class="window" style="background: rgba(0, 120, 215, 0.3);">Мой компьютер</div>
+                        <div class="window" style="background: rgba(162, 170, 173, 0.3);">Корзина</div>
+                        <div class="window" style="background: rgba(252, 212, 4, 0.3);">Документы</div>
+                    </div>
+                </div>
+                
+                <div class="interface-card" data-interface="touch">
+                    <h3><i class="fas fa-mobile-alt"></i> Сенсорный интерфейс</h3>
+                    <p>2000-настоящее время. Мультитач, жесты, адаптация под мобильные устройства.</p>
+                    <div class="touch-simulation">
+                        <div class="app-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">📱</div>
+                        <div class="app-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📧</div>
+                        <div class="app-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🌐</div>
+                        <div class="app-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">📸</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="developers-section" id="developersSection">
+            <h2><i class="fas fa-users"></i> Ключевые разработчики</h2>
+            
+            <div class="developers-grid">
+                <div class="developer-card">
+                    <div class="developer-header">
+                        <!-- Изображение вставлено напрямую с обработкой ошибок -->
+                        <div class="developer-photo" data-initials="KT">
+                            <img src="images/ken_thompson.jpg" alt="Кен Томпсон" 
+                                 onerror="this.parentElement.classList.add('fallback'); this.style.display='none';">
+                        </div>
+                        <h3>Кен Томпсон</h3>
+                        <p>Создатель UNIX</p>
+                    </div>
+                    <div class="developer-body">
+                        <ul>
+                            <li><i class="fas fa-calendar"></i> 1943 г.р.</li>
+                            <li><i class="fas fa-graduation-cap"></i> Bell Labs</li>
+                            <li><i class="fas fa-star"></i> Премия Тьюринга 1983</li>
+                            <li><i class="fas fa-code"></i> Соавтор языка B</li>
+                        </ul>
+                        <p>
+                            "UNIX — это очень простая операционная система, но нужно быть гением, чтобы понять эту простоту."
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="developer-card">
+                    <div class="developer-header">
+                        <div class="developer-photo" data-initials="DR">
+                            <img src="images/dennis_ritchie.jpg" alt="Деннис Ритчи" 
+                                 onerror="this.parentElement.classList.add('fallback'); this.style.display='none';">
+                        </div>
+                        <h3>Деннис Ритчи</h3>
+                        <p>Соавтор UNIX, создатель C</p>
+                    </div>
+                    <div class="developer-body">
+                        <ul>
+                            <li><i class="fas fa-calendar"></i> 1941-2011</li>
+                            <li><i class="fas fa-graduation-cap"></i> Bell Labs</li>
+                            <li><i class="fas fa-star"></i> Премия Тьюринга 1983</li>
+                            <li><i class="fas fa-code"></i> Создатель языка C</li>
+                        </ul>
+                        <p>
+                            "C настолько неидеален, что через 40 лет он все еще популярен."
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="developer-card">
+                    <div class="developer-header">
+                        <div class="developer-photo" data-initials="LT">
+                            <img src="images/linus_torvalds.jpg" alt="Линус Торвальдс" 
+                                 onerror="this.parentElement.classList.add('fallback'); this.style.display='none';">
+                        </div>
+                        <h3>Линус Торвальдс</h3>
+                        <p>Создатель Linux</p>
+                    </div>
+                    <div class="developer-body">
+                        <ul>
+                            <li><i class="fas fa-calendar"></i> 1969 г.р.</li>
+                            <li><i class="fas fa-graduation-cap"></i> Университет Хельсинки</li>
+                            <li><i class="fas fa-star"></i> Премия тысячелетия 2012</li>
+                            <li><i class="fas fa-code"></i> Создатель Git</li>
+                        </ul>
+                        <p>
+                            "Поговори со мной после того, как сделаешь что-то свое, что по крайней мере наполовину так же хорошо."
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="developer-card">
+                    <div class="developer-header">
+                        <div class="developer-photo" data-initials="BG">
+                            <img src="images/bill_gates.jpg" alt="Билл Гейтс" 
+                                 onerror="this.parentElement.classList.add('fallback'); this.style.display='none';">
+                        </div>
+                        <h3>Билл Гейтс</h3>
+                        <p>Сооснователь Microsoft</p>
+                    </div>
+                    <div class="developer-body">
+                        <ul>
+                            <li><i class="fas fa-calendar"></i> 1955 г.р.</li>
+                            <li><i class="fas fa-graduation-cap"></i> Harvard University</li>
+                            <li><i class="fas fa-star"></i> Самый молодой миллиардер в 1987</li>
+                            <li><i class="fas fa-code"></i> Автор Altair BASIC</li>
+                        </ul>
+                        <p>
+                            "Если вы не можете сделать что-то хорошо, по крайней мере сделайте это красиво."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="conclusion-section" id="conclusionSection">
+            <div class="conclusion-card futuristic">
+                <h2><i class="fas fa-lightbulb"></i> Исторические выводы</h2>
+                <div class="conclusion-content">
+                    <p>История операционных систем — это история постоянной эволюции:</p>
+                    <ul>
+                        <li><strong>От сложности к простоте</strong> — интерфейсы становились все более интуитивными</li>
+                        <li><strong>От изоляции к интеграции</strong> — современные ОС объединяют устройства в экосистемы</li>
+                        <li><strong>От закрытости к открытости</strong> — Linux показал силу open-source подхода</li>
+                        <li><strong>От локальности к облачности</strong> — данные теперь живут везде и нигде одновременно</li>
+                    </ul>
+                    <p class="highlight">
+                        <i class="fas fa-quote-left"></i> Каждая новая операционная система не просто заменяла старую — она расширяла представление о том, что вообще может делать компьютер.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3>Контактная информация</h3>
+                <p>
+                    Телефон: <a href="tel:+79503096545">+7 (950) 309-65-45</a><br>
+                    Email: <a href="mailto:info@kir-review.ru">info@os-review.ru</a>
+                </p>
+            </div>
+            
+            <div class="developer-info">
+                <h3>Разработчик сайта</h3>
+                <address>
+                    Студент: Кирилл Вечкитов<br>
+                    Группа: ИКБО-20-24<br>
+                    Учебное заведение: РТУ МИРЭА<br>
+                    Email: <a href="mailto:student@university.edu">student@university.edu</a>
+                </address>
+            </div>
+            
+            <div class="footer-nav">
+                <h3>Быстрые ссылки</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="history.html">История</a></li>
+                    <li><a href="technologies.html">Технологии</a></li>
+                    <li><a href="comparison.html">Сравнение</a></li>
+                    <li><a href="future.html">Будущее</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 |-72| Corp. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="history.js"></script>
+</body>
+</html>

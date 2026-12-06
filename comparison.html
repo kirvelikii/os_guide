@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Сравнение операционных систем</title>
+<link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;💻&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="comparison.css" rel="stylesheet"/></head>
+<body>
+<header>
+<div class="header-container">
+<div class="logo">
+<img alt="" src="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;💻&lt;/text&gt;&lt;/svg&gt;"/>
+<span>OS Guide</span>
+</div>
+<nav class="main-nav">
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="history.html">История</a></li>
+<li><a href="technologies.html">Технологии</a></li>
+<li><a aria-current="page" href="comparison.html">Сравнение</a></li>
+<li><a href="future.html">Будущее</a></li>
+</ul>
+</nav>
+<div class="mobile-menu-toggle">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+</header>
+<main class="main-content">
+<h1 id="main-title">Детальное сравнение операционных систем</h1>
+<section class="comparison-intro">
+<div class="intro-card">
+<p>Сравнение Windows, macOS и Linux по практическим критериям. Характеристики зависят от версии системы, оборудования, приложений и выбранного дистрибутива Linux. Таблица не является результатом сравнительного тестирования.</p>
+</div>
+</section>
+<section class="comparison-section">
+<h2>Сравнительная таблица</h2>
+<div class="comparison-controls" hidden=""><label for="criterion-filter">Категория критериев</label><select id="criterion-filter"><option value="all">Все категории</option></select><label for="criterion-search">Поиск по таблице</label><input id="criterion-search" placeholder="Например, драйверы" type="search"/><button id="criterion-reset" type="button">Сбросить</button><p id="criterion-status" role="status"></p></div><div aria-label="Сравнительная таблица, горизонтальная прокрутка" class="table-container" tabindex="0">
+<table class="comparison-table">
+<thead>
+<tr>
+<th scope="col">Параметр</th>
+<th class="windows-header" scope="col">
+<i class="fab fa-windows"></i> Windows
+                    </th>
+<th class="macos-header" scope="col">
+<i class="fab fa-apple"></i> macOS
+                    </th>
+<th class="linux-header" scope="col">
+<i class="fab fa-linux"></i> Linux
+                    </th>
+</tr>
+</thead>
+<tbody>
+<!-- Производительность -->
+<tr class="category-row">
+<td colspan="4"><strong>Производительность</strong></td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Игровая совместимость</th>
+<td>Широкий выбор игр для ПК</td>
+<td>Зависит от поддержки macOS</td>
+<td>Нативные игры и Proton; совместимость различается</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Средства разработки</th>
+<td>IDE, PowerShell, WSL</td>
+<td>IDE, Unix-инструменты, Xcode</td>
+<td>IDE, Unix-инструменты, пакетные менеджеры</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Производительность</th>
+<td>Зависит от оборудования и нагрузки</td>
+<td>Зависит от модели Mac и нагрузки</td>
+<td>Зависит от оборудования, дистрибутива и нагрузки</td>
+</tr>
+<!-- Безопасность -->
+<tr class="category-row">
+<td colspan="4"><strong>Безопасность</strong></td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Контроль доступа</th>
+<td>Учетные записи и UAC</td>
+<td>Разрешения и изоляция приложений</td>
+<td>Права пользователей и механизмы изоляции</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Средства защиты</th>
+<td>Microsoft Defender</td>
+<td>Gatekeeper и XProtect</td>
+<td>Зависят от дистрибутива и настройки</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Обновления</th>
+<td>Через Windows Update</td>
+<td>Через обновление ПО macOS</td>
+<td>Через средства обновления дистрибутива</td>
+</tr>
+<!-- Совместимость -->
+<tr class="category-row">
+<td colspan="4"><strong>Совместимость</strong></td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Драйверы устройств</th>
+<td>Зависят от поддержки производителя</td>
+<td>Зависят от модели Mac и устройства</td>
+<td>Зависят от ядра и поддержки устройства</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Игровые платформы</th>
+<td>Steam и другие магазины</td>
+<td>Steam и другие совместимые приложения</td>
+<td>Steam, Proton и нативные приложения</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Профессиональные приложения</th>
+<td>Проверять требования конкретного ПО</td>
+<td>Проверять требования конкретного ПО</td>
+<td>Проверять наличие версии или альтернативы</td>
+</tr>
+<!-- Стоимость -->
+<tr class="category-row">
+<td colspan="4"><strong>Стоимость и лицензирование</strong></td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Стоимость ОС</th>
+<td>Зависит от редакции и лицензии</td>
+<td>Поставляется с Mac</td>
+<td>Многие дистрибутивы бесплатны</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Оборудование</th>
+<td>Совместимые ПК</td>
+<td>Поддерживаемые модели Mac</td>
+<td>Совместимость зависит от дистрибутива</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Лицензирование</th>
+<td>Проприетарная ОС</td>
+<td>Проприетарная ОС с открытыми компонентами</td>
+<td>Ядро GPLv2; лицензии пакетов различаются</td>
+</tr>
+<!-- Пользовательский опыт -->
+<tr class="category-row">
+<td colspan="4"><strong>Пользовательский опыт</strong></td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Освоение интерфейса</th>
+<td>Зависит от опыта пользователя</td>
+<td>Зависит от опыта пользователя</td>
+<td>Зависит от рабочего окружения</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Настройка интерфейса</th>
+<td>Системные настройки и сторонние средства</td>
+<td>Системные настройки</td>
+<td>Выбор рабочих окружений и настроек</td>
+</tr>
+<tr class="criterion-row">
+<th scope="row">Стабильность</th>
+<td>Зависит от конфигурации и обновлений</td>
+<td>Зависит от конфигурации и обновлений</td>
+<td>Зависит от конфигурации и обновлений</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="visual-comparison" hidden=""><h2>Охват критериев сравнения</h2><div class="chart-container"><p>Диаграмма показывает число найденных критериев в каждой категории относительно общего числа критериев этой категории. Это не рейтинг операционных систем.</p><div id="criteria-chart"></div></div></section>
+<section class="recommendation-section">
+<h2>Кому какая ОС подходит лучше?</h2>
+<div class="recommendation-cards">
+<div class="recommendation-card windows-card">
+<div class="card-header">
+<i class="fab fa-windows"></i>
+<h3>Windows</h3>
+</div>
+<div class="card-body"><h4>Типичные сценарии</h4><p>Игры и приложения, рассчитанные на Windows</p><h4>Перед выбором</h4><p>Проверить требования конкретных игр и приложений</p></div>
+</div>
+<div class="recommendation-card macos-card">
+<div class="card-header">
+<i class="fab fa-apple"></i>
+<h3>macOS</h3>
+</div>
+<div class="card-body"><h4>Типичные сценарии</h4><p>Разработка под платформы Apple и совместимые творческие приложения</p><h4>Перед выбором</h4><p>Проверить бюджет, оборудование и совместимость ПО</p></div>
+</div>
+<div class="recommendation-card linux-card">
+<div class="card-header">
+<i class="fab fa-linux"></i>
+<h3>Linux</h3>
+</div>
+<div class="card-body"><h4>Типичные сценарии</h4><p>Разработка, серверные задачи и настройка окружения</p><h4>Перед выбором</h4><p>Проверить драйверы, игры и необходимое прикладное ПО</p></div>
+</div>
+</div>
+</section>
+<section class="conclusion-section">
+<div class="conclusion-card">
+<h2>Итоговые выводы</h2>
+<div class="conclusion-content">
+<p>Каждая операционная система имеет свои сильные и слабые стороны:</p>
+<ul><li><strong>Windows</strong> — вариант для совместимых ПК и приложений под Windows.</li><li><strong>macOS</strong> — вариант для поддерживаемых компьютеров Mac и разработки под платформы Apple.</li><li><strong>Linux</strong> — семейство систем с различными дистрибутивами и рабочими окружениями.</li></ul>
+<p class="highlight">Выбор операционной системы зависит от конкретных задач, бюджета и предпочтений пользователя.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-content">
+<div class="contact-info">
+<h3>Контактная информация</h3>
+<p>
+                    Телефон: <a href="tel:+79503096545">+7 (950) 309-65-45</a><br/>
+                    Email: <a href="mailto:info@kir-review.ru">info@os-review.ru</a>
+</p>
+</div>
+<div class="developer-info">
+<h3>Разработчик сайта</h3>
+<address>
+                    Студент: Кирилл Вечкитов<br/>
+                    Группа: ИКБО-20-24<br/>
+                    Учебное заведение: РТУ МИРЭА<br/>
+                    Email: <a href="mailto:student@university.edu">student@university.edu</a>
+</address>
+</div>
+<div class="footer-nav">
+<h3>Быстрые ссылки</h3>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="history.html">История</a></li>
+<li><a href="technologies.html">Технологии</a></li>
+<li><a href="comparison.html">Сравнение</a></li>
+<li><a href="future.html">Будущее</a></li>
+</ul>
+</div>
+</div>
+<div class="copyright">
+<p>© 2025 |-72| Corp. Все права защищены.</p>
+</div>
+</footer>
+<script src="script.js"></script>
+<script src="comparison.js"></script>
+</body>
+</html>
