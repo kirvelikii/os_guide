@@ -1926,3 +1926,41 @@ h1, h2, h3 { text-shadow: none; }
     .main-content .timeline-container::before { display: none; }
     .main-content .timeline-line { left: 10px; }
 }
+
+/* Цельная форма кнопок при переносе длинных подписей. */
+.btn, a.cta-btn, button.demo-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    line-height: 1.4;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+a.cta-btn { min-width: 0; }
+a.btn i, a.cta-btn i, button.demo-btn i { margin-inline-end: 4px; }
+.btn::before { pointer-events: none; }
+.btn:focus-visible, a.cta-btn:focus-visible, button.demo-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+@media (max-width: 768px) {
+    a.btn, a.cta-btn, button.btn, button.demo-btn {
+        padding-inline: 16px;
+        font-size: 15px;
+        letter-spacing: normal;
+        text-transform: none;
+    }
+    .feature-card a.btn { width: 100%; }
+}
+@media (hover: none) {
+    .btn:hover, a.cta-btn:hover, button.demo-btn:hover, .feature-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
