@@ -437,10 +437,6 @@ table tr:hover {
         margin-left: 60px;
     }
     
-    .timeline-year {
-        position: absolute;
-        left: -70px;
-    }
 }
 
 @media (max-width: 480px) {
@@ -1962,5 +1958,32 @@ a.btn i, a.cta-btn i, button.demo-btn i { margin-inline-end: 4px; }
     .btn:hover, a.cta-btn:hover, button.demo-btn:hover, .feature-card:hover {
         transform: none;
         box-shadow: none;
+    }
+}
+
+/* Эволюция технологий: даты и карточки в пределах экрана. */
+@media (max-width: 768px) {
+    .main-content .tech-timeline .timeline-tech {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        min-width: 0;
+    }
+    .main-content .tech-timeline .timeline-year {
+        position: relative;
+        left: auto;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 8px 14px;
+        overflow-wrap: anywhere;
+    }
+    .main-content .tech-timeline .timeline-content {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: clamp(14px, 3vw, 22px);
+        overflow-wrap: anywhere;
     }
 }
