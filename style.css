@@ -1572,12 +1572,12 @@ table tr:hover {
 /* Анимация пульсации нейронов */
 @keyframes neuronPulse {
     0%, 100% {
-        r: 8;
+        transform: scale(1);
         fill-opacity: 0.7;
         filter: drop-shadow(0 0 5px #ff6b6b);
     }
     50% {
-        r: 12;
+        transform: scale(1.5);
         fill-opacity: 1;
         filter: drop-shadow(0 0 15px #ff6b6b);
     }
@@ -1601,12 +1601,12 @@ table tr:hover {
 /* Анимация квантовых частиц */
 @keyframes quantumPulse {
     0%, 100% {
-        r: 8;
+        transform: scale(0.8);
         fill-opacity: 0.8;
         filter: drop-shadow(0 0 5px #4ecdc4);
     }
     50% {
-        r:12;
+        transform: scale(1.2);
         fill-opacity: 1;
         filter: drop-shadow(0 0 20px #4ecdc4);
     }
@@ -1987,3 +1987,7 @@ a.btn i, a.cta-btn i, button.demo-btn i { margin-inline-end: 4px; }
         overflow-wrap: anywhere;
     }
 }
+
+/* Масштабирование SVG без изменения геометрического свойства r. */
+.neuron-circle, .quantum-particle { transform-box: fill-box; transform-origin: center; }
+.takeaway h3 { font-size: 1em; }
