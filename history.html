@@ -609,6 +609,60 @@
             .detail-content h3 { font-size: 1.2em; }
             .tech-specs { grid-template-columns: 1fr; }
         }
+        /* Адаптация дат и карточек эволюции для узких экранов */
+        @media (max-width: 960px) {
+            .main-content .timeline-container { padding: 16px 0; }
+            .main-content .timeline-container::before { display: none; }
+            .main-content .timeline-line { left: 8px; top: 0; height: 100%; }
+            .main-content .timeline-items .timeline-item {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                margin: 24px 0 24px 24px;
+                gap: 12px;
+                min-width: 0;
+            }
+            .main-content .timeline-items .timeline-year {
+                position: relative;
+                left: auto;
+                right: auto;
+                min-width: 0;
+                max-width: 100%;
+                padding: 8px 14px;
+                overflow-wrap: anywhere;
+            }
+            .main-content .timeline-items .timeline-year::after { display: none; }
+            .main-content .timeline-items .timeline-content {
+                width: 100%;
+                min-width: 0;
+                max-width: 100%;
+                margin: 0;
+                padding: clamp(14px, 3vw, 22px);
+                overflow-wrap: anywhere;
+            }
+            .interface-card, .developer-card { min-width: 0; overflow-wrap: anywhere; }
+            .interface-card { padding: clamp(14px, 3vw, 24px); }
+            .terminal-simulation, .gui-simulation, .touch-simulation {
+                min-width: 0;
+                max-width: 100%;
+                padding: clamp(10px, 2.5vw, 18px);
+            }
+            .terminal-simulation { font-size: clamp(.85rem, 3.5vw, 1rem); text-align: left; }
+            .terminal-simulation > div, .gui-simulation .window {
+                min-width: 0;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
+        }
+        @media (max-width: 768px) {
+            .interface-evolution, .developers-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            .evolution-section, .developers-section { margin: 44px 0; }
+        }
+        @media (hover: none) {
+            .timeline-item.visible:hover { transform: none !important; }
+            .interface-card:hover, .developer-card:hover { transform: none; }
+        }
     </style>
 </head>
 <body>
