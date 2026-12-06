@@ -1886,3 +1886,43 @@ h1, h2, h3 { text-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Внутренние отступы информационных блоков */
+.intro-card.futuristic, .conclusion-card.futuristic {
+    padding: clamp(18px, 2.4vw, 32px);
+    border-radius: 15px;
+}
+.intro-card.futuristic > h2, .conclusion-card.futuristic > h2 {
+    margin-bottom: 12px;
+}
+.conclusion-card.futuristic .conclusion-content > ul {
+    padding-inline-start: 24px;
+    margin: 14px 0;
+}
+.conclusion-card.futuristic .conclusion-content > ul > li + li {
+    margin-top: 6px;
+}
+.main-content .conclusion-card .highlight {
+    padding-block: 10px;
+    padding-inline-end: 14px;
+}
+/* Значения шкал не должны касаться верхней и нижней границ. */
+.preview-stats .stat-bar { height: 28px; }
+/* На узких экранах дата и карточка истории располагаются друг под другом. */
+@media (max-width: 600px) {
+    .main-content .timeline-items .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 24px 0 24px 28px;
+        gap: 12px;
+    }
+    .main-content .timeline-items .timeline-content {
+        width: 100%;
+        margin: 0;
+        padding: 18px;
+        overflow-wrap: anywhere;
+    }
+    .main-content .timeline-items .timeline-year::after { display: none; }
+    .main-content .timeline-container::before { display: none; }
+    .main-content .timeline-line { left: 10px; }
+}
