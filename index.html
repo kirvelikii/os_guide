@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OS Guide - Путеводитель по операционным системам</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Дополнительные стили для главной страницы */
@@ -312,6 +309,16 @@
                 padding: 20px;
             }
         }
+        .hero-title { animation: none; text-shadow: none; }
+        .hero-section::before { pointer-events: none; }
+        @media (max-width: 768px) {
+            .hero-section { padding: 28px 14px; margin: 12px 0 24px; }
+            .hero-subtitle { font-size: 1rem; line-height: 1.55; margin-bottom: 20px; }
+            .stats-section { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; gap: 8px; }
+            .stat-number { font-size: 1.8rem; }
+            .feature-card { padding: 18px !important; }
+            .feature-card > div { min-width: 0; }
+        }
     </style>
 </head>
 <body>
@@ -347,9 +354,9 @@
                 <i class="fas fa-laptop-code"></i> OS Guide
             </h1>
             <p class="hero-subtitle">
-                Исчерпывающий путеводитель по миру операционных систем. 
-                От первых мейнфреймов до искусственного интеллекта, от командной строки до нейроинтерфейсов. 
-                Исследуйте <span class="highlight">эволюцию, технологии и будущее</span> систем, которые управляют нашими цифровыми жизнями.
+                Путеводитель по современным операционным системам. 
+                От истории и принципов работы до современных технологий. 
+                Исследуйте <span class="highlight">эволюцию, технологии и будущее</span> операционных систем.
             </p>
             <div class="cta-buttons">
                 <a href="#explore" class="btn cta-btn">
@@ -372,12 +379,12 @@
                 <span class="stat-label">Основные платформы</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number">95%</span>
-                <span class="stat-label">Покрытие рынка</span>
+                <span class="stat-number">4</span>
+                <span class="stat-label">Тематических раздела</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number">∞</span>
-                <span class="stat-label">Возможностей</span>
+                <span class="stat-number">5</span>
+                <span class="stat-label">Страниц ресурса</span>
             </div>
         </section>
         
@@ -436,10 +443,10 @@
                         <h3>Microsoft Windows</h3>
                     </div>
                     <div class="os-body">
-                        <p><strong>Доминирующая платформа</strong> для персональных компьютеров с рыночной долей более 75%.</p>
+                        <p><strong>Популярная платформа</strong> для персональных компьютеров.</p>
                         <ul>
                             <li><i class="fas fa-check"></i> Широкая совместимость с ПО</li>
-                            <li><i class="fas fa-check"></i> Лучшая поддержка игр</li>
+                            <li><i class="fas fa-check"></i> Поддержка многих компьютерных игр</li>
                             <li><i class="fas fa-check"></i> Интеграция с Microsoft 365</li>
                             <li><i class="fas fa-check"></i> DirectX для разработчиков</li>
                         </ul>
@@ -452,11 +459,11 @@
                         <h3>Apple macOS</h3>
                     </div>
                     <div class="os-body">
-                        <p><strong>Премиум-экосистема</strong> для творческих профессионалов и разработчиков.</p>
+                        <p><strong>Экосистема Apple</strong> для творческих профессионалов и разработчиков.</p>
                         <ul>
                             <li><i class="fas fa-check"></i> Оптимизация под железо Apple</li>
                             <li><i class="fas fa-check"></i> Бесшовная интеграция устройств</li>
-                            <li><i class="fas fa-check"></i> Лучшие инструменты для дизайна</li>
+                            <li><i class="fas fa-check"></i> Инструменты для дизайна и разработки</li>
                             <li><i class="fas fa-check"></i> Unix-основа с GUI</li>
                         </ul>
                     </div>
@@ -472,7 +479,7 @@
                         <ul>
                             <li><i class="fas fa-check"></i> Полная кастомизация</li>
                             <li><i class="fas fa-check"></i> Бесплатное использование</li>
-                            <li><i class="fas fa-check"></i> Лучшая безопасность</li>
+                            <li><i class="fas fa-check"></i> Средства контроля доступа</li>
                             <li><i class="fas fa-check"></i> Доминирует на серверах</li>
                         </ul>
                     </div>
@@ -496,17 +503,17 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
                     <div style="background: rgba(6, 246, 178, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--neon-green);">
                         <h4 style="color: var(--neon-green); margin-bottom: 10px;"><i class="fas fa-brain"></i> ИИ-ассистенты</h4>
-                        <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Операционные системы будут предугадывать ваши потребности</p>
+                        <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">ИИ может помогать в поиске, автоматизации и настройке системы</p>
                     </div>
                     
                     <div style="background: rgba(6, 246, 178, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid #00ff88;">
                         <h4 style="color: #00ff88; margin-bottom: 10px;"><i class="fas fa-atom"></i> Квантовые ОС</h4>
-                        <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Системы для квантовых компьютеров с невзламываемым шифрованием</p>
+                        <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">Системы управления квантовыми вычислениями и исследования в области криптографии</p>
                     </div>
                     
                     <div style="background: rgba(6, 246, 178, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid #4ecdc4;">
                         <h4 style="color: #4ecdc4; margin-bottom: 10px;"><i class="fas fa-vr-cardboard"></i> Иммерсивные интерфейсы</h4>
-                        <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">AR/VR среды вместо традиционных рабочих столов</p>
+                        <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">AR/VR-среды как дополнительный способ взаимодействия</p>
                     </div>
                 </div>
                 
@@ -582,6 +589,6 @@
         </div>
     </footer>
     
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

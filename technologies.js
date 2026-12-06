@@ -1,60 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-            // Анимация прогресс-баров
-            function animateProgressBars() {
-                const progressBars = document.querySelectorAll('.progress-fill');
-                progressBars.forEach(bar => {
-                    const value = bar.getAttribute('data-value');
-                    setTimeout(() => {
-                        bar.style.width = `${value}%`;
-                    }, 300);
-                });
-            }
-            
-            // Создание диаграммы для ИИ
-            function createAIDiagram() {
-                const diagram = document.getElementById('ai-diagram');
-                if (!diagram) return;
-                
-                const data = [
-                    { os: 'Windows', value: 90, color: '#0078d7' },
-                    { os: 'macOS', value: 88, color: '#a2aaad' },
-                    { os: 'Linux', value: 75, color: '#fcd404' }
-                ];
-                
-                const width = diagram.offsetWidth;
-                const barWidth = Math.min(60, (width - 100) / data.length);
-                
-                diagram.innerHTML = '';
-                
-                data.forEach((item, index) => {
-                    const left = 50 + index * (barWidth + 30);
-                    const height = (item.value / 100) * 120;
-                    
-                    const bar = document.createElement('div');
-                    bar.className = 'diagram-bar';
-                    bar.style.cssText = `
-                        left: ${left}px;
-                        height: ${height}px;
-                        background: ${item.color};
-                        border-radius: 5px 5px 0 0;
-                    `;
-                    
-                    const label = document.createElement('div');
-                    label.className = 'diagram-label';
-                    label.textContent = item.os;
-                    label.style.left = `${left}px`;
-                    label.style.width = `${barWidth}px`;
-                    
-                    diagram.appendChild(bar);
-                    diagram.appendChild(label);
-                    
-                    // Анимация появления
-                    setTimeout(() => {
-                        bar.style.height = `${height}px`;
-                    }, index * 200);
-                });
-            }
-            
             // Управление отображением детальных секций
             const techSections = {
                 'containers': document.getElementById('containers-detail'),
@@ -67,35 +11,15 @@ document.addEventListener('DOMContentLoaded', function() {
             const techDetailBtns = document.querySelectorAll('.tech-detail-btn');
             
             function showTechSection(tech) {
-                // Убираем активный класс со всех кнопок
-                techDetailBtns.forEach(b => b.classList.remove('active'));
-                // Добавляем активный класс на нажатую кнопку
-                document.querySelector(`.tech-detail-btn[data-tech="${tech}"]`).classList.add('active');
-                
-                // Скрываем все секции
+                const target = techSections[tech];
+                if (!target) return;
+                techDetailBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tech === tech));
                 Object.values(techSections).forEach(section => {
-                    if (section) {
-                        section.classList.remove('active');
-                    }
+                    if (section) section.classList.toggle('active', section === target);
                 });
-                
-                // Показываем выбранную секцию
-                if (techSections[tech]) {
-                    setTimeout(() => {
-                        techSections[tech].classList.add('active');
-                        techSections[tech].scrollIntoView({ 
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                        
-                        // Если показываем ИИ, создаем диаграмму
-                        if (tech === 'ai') {
-                            setTimeout(createAIDiagram, 300);
-                        }
-                    }, 50);
-                }
+                target.scrollIntoView({ block: 'start' });
             }
-            
+
             techDetailBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const tech = this.getAttribute('data-tech');
@@ -250,9 +174,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Инициализация
             setTimeout(() => {
-                animateProgressBars();
                 animateOnScroll();
-                createAIDiagram();
                 
                 // Анимация иконок в tech-visual
                 const techVisualIcons = document.querySelectorAll('.tech-visual-icon i');
@@ -269,5 +191,4 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 500);
             
             window.addEventListener('scroll', animateOnScroll);
-            window.addEventListener('resize', createAIDiagram);
         });

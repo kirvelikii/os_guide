@@ -442,6 +442,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Интерактивность для карточек интерфейсов
             document.querySelectorAll('.interface-card').forEach(card => {
+                card.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        this.click();
+                    }
+                });
                 card.addEventListener('click', function() {
                     const interfaceType = this.getAttribute('data-interface');
                     let message = '';
@@ -458,7 +464,9 @@ document.addEventListener('DOMContentLoaded', function() {
                             break;
                     }
                     
-                    alert(`Эволюция интерфейсов:\n\n${message}`);
+                    dialogTitle.textContent = this.querySelector("h3").textContent;
+                    dialogContent.textContent = message;
+                    if (!detailDialog.open) detailDialog.showModal();
                 });
             });
         });

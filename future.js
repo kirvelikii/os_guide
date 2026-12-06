@@ -1,199 +1,43 @@
 // Функциональность для страницы будущего
 document.addEventListener('DOMContentLoaded', function() {
-    // ИНИЦИАЛИЗАЦИЯ ОБРАТНОГО ОТСЧЕТА
-    function initializeCountdown() {
-        // Устанавливаем целевую дату (1 января 2030)
-        const targetDate = new Date('2030-01-01T00:00:00').getTime();
-        const countdownElements = document.querySelectorAll('.countdown-item');
-        
-        if (countdownElements.length === 0) return;
-        
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const timeLeft = targetDate - now;
-            
-            if (timeLeft < 0) {
-                // Если дата уже прошла
-                countdownElements[0].textContent = '0';
-                countdownElements[1].textContent = '0';
-                countdownElements[2].textContent = '0';
-                countdownElements[3].textContent = '0';
-                return;
-            }
-            
-            // Вычисляем годы, месяцы, дни, часы
-            const years = Math.floor(timeLeft / (1000 * 60 * 60 * 24 * 365.25));
-            const days = Math.floor((timeLeft % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-            
-            // Обновляем элементы
-            countdownElements[0].textContent = years;
-            countdownElements[1].textContent = Math.floor(days / 30); // Месяцы
-            countdownElements[2].textContent = days % 30;
-            countdownElements[3].textContent = hours;
-        }
-        
-        // Инициализация и запуск таймера
-        updateCountdown();
-        setInterval(updateCountdown, 3600000); // Обновление каждый час
-    }
-    
-    // ИНИЦИАЛИЗАЦИЯ ГЕНЕРАТОРА ОС
+    // Условная учебная модель, а не результаты измерений.
     function initializeOSBuilder() {
-        // Получаем элементы
-        const aiSlider = document.getElementById('ai-level');
-        const cloudSlider = document.getElementById('cloud-level');
-        const securitySlider = document.getElementById('security-level');
-        const interfaceSelect = document.getElementById('interface-type');
-        const generateBtn = document.getElementById('generate-os');
-        
-        // Проверяем существование элементов
-        if (!aiSlider || !generateBtn) {
-            console.warn('Не все элементы генератора ОС найдены');
-            return;
-        }
-        
-        const aiValue = document.getElementById('ai-value');
-        const cloudValue = document.getElementById('cloud-value');
-        const securityValue = document.getElementById('security-value');
-        const performanceStat = document.getElementById('performance-stat');
-        const securityStat = document.getElementById('security-stat');
-        const usabilityStat = document.getElementById('usability-stat');
-        const osDescription = document.getElementById('os-description');
-        
-        // Функция обновления конструктора
+        const sliders = ['ai', 'cloud', 'security'].map(key => document.getElementById(key + '-level'));
+        const select = document.getElementById('interface-type');
+        const button = document.getElementById('generate-os');
+        const profiles = { ar: [5, 0, 8], vr: [15, 2, 4], hologram: [20, 4, 6], neural: [25, 12, 10] };
+        const clamp = value => Math.max(0, Math.min(100, Math.round(value)));
         function updateOSBuilder() {
-            const ai = parseInt(aiSlider.value);
-            const cloud = parseInt(cloudSlider.value);
-            const security = parseInt(securitySlider.value);
-            const interfaceType = interfaceSelect.value;
-            
-            // Обновляем значения
-            if (aiValue) aiValue.textContent = ai + '%';
-            if (cloudValue) cloudValue.textContent = cloud + '%';
-            if (securityValue) securityValue.textContent = security + '%';
-            
-            // Рассчитываем характеристики
-            const performance = Math.min(100, Math.floor((ai * 0.4) + (cloud * 0.3) + (security * 0.3)));
-            const usability = Math.min(100, Math.floor((ai * 0.5) + (cloud * 0.4) + 10));
-            const actualSecurity = Math.min(100, Math.floor((security * 0.7) + (ai * 0.2) + (cloud * 0.1)));
-            
-            // Обновляем статистику
-            if (performanceStat) {
-                performanceStat.style.width = performance + '%';
-                performanceStat.textContent = performance + '%';
-            }
-            
-            if (securityStat) {
-                securityStat.style.width = actualSecurity + '%';
-                securityStat.textContent = actualSecurity + '%';
-            }
-            
-            if (usabilityStat) {
-                usabilityStat.style.width = usability + '%';
-                usabilityStat.textContent = usability + '%';
-            }
-            
-            // Генерируем описание
-            if (osDescription) {
-                let description = 'Ваша ОС: ';
-                let type = '';
-                
-                // Определяем тип ОС
-                if (ai >= 80 && cloud >= 80) {
-                    type = 'Супер-интеллектуальная облачная система';
-                } else if (ai >= 70) {
-                    type = 'Интеллектуальная система с ИИ';
-                } else if (cloud >= 70) {
-                    type = 'Облачно-ориентированная система';
-                } else if (security >= 80) {
-                    type = 'Высокозащищенная система';
-                } else if ((ai + cloud + security) / 3 > 60) {
-                    type = 'Сбалансированная продвинутая система';
-                } else {
-                    type = 'Сбалансированная система';
-                }
-                
-                // Добавляем интерфейс
-                const interfaces = {
-                    'ar': 'с интерфейсом дополненной реальности',
-                    'vr': 'с виртуальной реальностью',
-                    'hologram': 'с голографическим интерфейсом',
-                    'neural': 'с нейроинтерфейсом'
-                };
-                
-                description = type + ' ' + (interfaces[interfaceType] || '');
-                
-                // Добавляем характеристики
-                if (performance >= 80) description += ' (высокопроизводительная)';
-                if (actualSecurity >= 90) description += ' (максимально защищенная)';
-                if (usability >= 85) description += ' (очень удобная)';
-                
-                osDescription.textContent = description;
-            }
-        }
-        
-        // События для слайдеров
-        [aiSlider, cloudSlider, securitySlider].forEach(slider => {
-            if (slider) {
-                slider.addEventListener('input', updateOSBuilder);
-            }
-        });
-        
-        if (interfaceSelect) {
-            interfaceSelect.addEventListener('change', updateOSBuilder);
-        }
-        
-        // Кнопка генерации
-        if (generateBtn) {
-            generateBtn.addEventListener('click', function() {
-                const originalText = this.textContent;
-                this.textContent = 'Генерация...';
-                this.disabled = true;
-                
-                // Анимация загрузки
-                let dots = 0;
-                const loadingInterval = setInterval(() => {
-                    dots = (dots + 1) % 4;
-                    this.textContent = 'Генерация' + '.'.repeat(dots);
-                }, 300);
-                
-                setTimeout(() => {
-                    clearInterval(loadingInterval);
-                    
-                    // Генерация случайных значений
-                    if (aiSlider) aiSlider.value = Math.floor(Math.random() * 101);
-                    if (cloudSlider) cloudSlider.value = Math.floor(Math.random() * 101);
-                    if (securitySlider) securitySlider.value = Math.floor(Math.random() * 101);
-                    
-                    // Случайный интерфейс
-                    if (interfaceSelect) {
-                        const interfaces = ['ar', 'vr', 'hologram', 'neural'];
-                        interfaceSelect.value = interfaces[Math.floor(Math.random() * interfaces.length)];
-                    }
-                    
-                    // Обновление
-                    updateOSBuilder();
-                    
-                    // Восстановление кнопки
-                    this.textContent = originalText;
-                    this.disabled = false;
-                    
-                    // Эффект успеха
-                    this.classList.add('success');
-                    setTimeout(() => {
-                        this.classList.remove('success');
-                    }, 2000);
-                    
-                }, 2000);
+            const [ai, cloud, security] = sliders.map(slider => Number(slider.value));
+            const [load, risk, comfort] = profiles[select.value];
+            const scores = {
+                performance: clamp(85 + .15 * cloud - .25 * ai - .2 * security - load),
+                security: clamp(35 + .65 * security - .15 * cloud - .1 * ai - risk),
+                usability: clamp(45 + .35 * ai + .2 * cloud - .15 * security + comfort)
+            };
+            ['ai', 'cloud', 'security'].forEach((key, index) => {
+                document.getElementById(key + '-value').textContent = sliders[index].value + '%';
             });
+            Object.entries(scores).forEach(([key, score]) => {
+                const bar = document.getElementById(key + '-stat');
+                bar.style.width = score + '%';
+                bar.textContent = score + '%';
+                bar.parentElement.setAttribute('aria-label', bar.parentElement.previousElementSibling.textContent + ': ' + score + ' из 100');
+            });
+            const type = security >= 70 ? 'Приоритет защиты' : cloud >= 70 ? 'Облачная конфигурация' : ai >= 70 ? 'Приоритет ИИ' : 'Сбалансированная конфигурация';
+            document.getElementById('os-description').textContent = type + ' · ' + select.selectedOptions[0].textContent;
         }
-        
-        // Инициализация
+        sliders.forEach(slider => slider.addEventListener('input', updateOSBuilder));
+        select.addEventListener('change', updateOSBuilder);
+        button.addEventListener('click', () => {
+            sliders.forEach(slider => { slider.value = Math.floor(Math.random() * 101); });
+            const keys = Object.keys(profiles);
+            select.value = keys[Math.floor(Math.random() * keys.length)];
+            updateOSBuilder();
+        });
         updateOSBuilder();
     }
-    
+
     // ИНИЦИАЛИЗАЦИЯ АНИМАЦИЙ ДЛЯ КОНЦЕПТОВ
     function initializeConceptAnimations() {
         // Нейро-ОС - создаем связи между нейронами
@@ -357,65 +201,28 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // КЛИКИ ПО КАРТОЧКАМ КОНЦЕПТОВ
+    // Доступный диалог с описанием концепции.
     function initializeConceptCards() {
-        const conceptCards = document.querySelectorAll('.concept-card');
-        const conceptInfo = {
-            'neural': 'Нейро-ОС будут напрямую взаимодействовать с мозгом пользователя через нейроинтерфейсы. Это позволит управлять компьютером силой мысли, ускорит обработку информации в 1000 раз и создаст принципиально новые способы взаимодействия с технологиями. Ожидается к 2040 году.',
-            'quantum': 'Квантовые операционные системы будут работать на принципах квантовой механики, используя кубиты вместо битов. Это позволит решать задачи, непосильные для классических компьютеров, и создаст абсолютно неуязвимые системы шифрования. Первые прототипы ожидаются к 2035 году.',
-            'decentralized': 'Децентрализованные ОС на блокчейне устранят единые точки отказа и централизованный контроль. Каждый пользователь будет одновременно клиентом и сервером, обеспечивая максимальную приватность, безопасность и устойчивость к цензуре. Активно разрабатывается уже сегодня.'
+        const descriptions = {
+            neural: 'Нейроинтерфейсы исследуются как дополнительный способ ввода. Применение в ОС зависит от точности, безопасности и защиты личных данных.',
+            quantum: 'Классическое ПО управляет квантовыми устройствами и задачами. Квантовые вычисления не гарантируют ускорения всех задач или абсолютной защищённости.',
+            decentralized: 'Распределённые системы могут уменьшить зависимость от отдельных узлов, но требуют согласования данных, проверки участников и контроля доступа.'
         };
-        
-        conceptCards.forEach(card => {
-            card.addEventListener('click', function() {
-                const concept = this.dataset.concept;
-                
-                // Создаем модальное окно
-                const modal = document.createElement('div');
-                modal.className = 'concept-modal';
-                modal.innerHTML = `
-                    <div class="modal-content">
-                        <span class="close-modal">&times;</span>
-                        <h3>${this.querySelector('h3').textContent}</h3>
-                        <p>${conceptInfo[concept] || 'Информация об этой концепции скоро появится.'}</p>
-                        <div class="modal-stats">
-                            <div class="modal-stat">
-                                <span class="stat-label">Вероятность реализации:</span>
-                                <span class="stat-value">${concept === 'decentralized' ? '85%' : concept === 'quantum' ? '70%' : '60%'}</span>
-                            </div>
-                            <div class="modal-stat">
-                                <span class="stat-label">Ожидаемый срок:</span>
-                                <span class="stat-value">${concept === 'decentralized' ? '2025-2030' : concept === 'quantum' ? '2030-2035' : '2035-2040'}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                
-                document.body.appendChild(modal);
-                
-                // Анимация появления
-                setTimeout(() => modal.classList.add('active'), 10);
-                
-                // Закрытие модального окна
-                const closeBtn = modal.querySelector('.close-modal');
-                closeBtn.addEventListener('click', () => {
-                    modal.classList.remove('active');
-                    setTimeout(() => modal.remove(), 300);
-                });
-                
-                // Закрытие по клику вне окна
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) {
-                        modal.classList.remove('active');
-                        setTimeout(() => modal.remove(), 300);
-                    }
-                });
+        const dialog = document.createElement('dialog');
+        dialog.className = 'concept-dialog';
+        dialog.setAttribute('aria-labelledby', 'concept-title');
+        dialog.innerHTML = '<h3 id="concept-title"></h3><p></p><form method="dialog"><button class="btn">Закрыть</button></form>';
+        document.body.append(dialog);
+        document.querySelectorAll('.concept-card').forEach(card => {
+            card.querySelector('.concept-btn').addEventListener('click', () => {
+                dialog.querySelector('h3').textContent = card.querySelector('h3').textContent;
+                dialog.querySelector('p').textContent = descriptions[card.dataset.concept];
+                dialog.showModal();
             });
         });
     }
-    
+
     // ИНИЦИАЛИЗАЦИЯ ВСЕХ ФУНКЦИЙ
-    initializeCountdown();
     initializeOSBuilder();
     initializeConceptAnimations();
     initializeConceptCards();

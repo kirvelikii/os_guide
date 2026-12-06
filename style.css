@@ -1849,3 +1849,40 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     header, header .logo { animation: none; }
     .main-nav a, .main-nav a::before, .mobile-menu-toggle span { transition: none; }
 }
+
+/* Итоговая настройка читаемости и адаптивности */
+body { color: #e7eef4; text-shadow: none; background-attachment: scroll; }
+header { background: #192b36; border: 1px solid #287565; box-shadow: 0 4px 16px #0005; animation: none; padding: 6px 0; }
+.logo { animation: none; text-shadow: none; font-size: 1.3rem; }
+.logo img { width: 40px; height: 40px; filter: none; }
+.main-nav a { font-family: inherit; color: #e7eef4; font-weight: 600; text-shadow: none; }
+.main-nav a::before { display: none; }
+.main-nav a:hover { background: #25434b; transform: none; }
+.main-nav a[aria-current="page"] { color: var(--neon-green); background: #25434b; }
+.main-content { animation: none; }
+h1, h2, h3 { text-shadow: none; }
+.concept-info .concept-btn { max-width: 100%; white-space: normal; }
+.interface-card:focus-visible { outline: 2px solid var(--neon-green); }
+.model-note { margin: 12px 0 24px; color: #c9d6df; font-size: .95rem; }
+.concept-dialog { margin: auto; width: min(90%, 520px); max-height: 85vh; overflow: auto; padding: 24px; border: 1px solid #06f6b2; border-radius: 12px; background: #192b36; color: #e7eef4; }
+.concept-dialog::backdrop { background: #000a; }
+.concept-dialog form { margin-top: 20px; }
+@media (max-width: 960px) {
+  .nav-ready .main-nav ul { gap: 3px; padding: 8px; background: #192b36; border: 1px solid #287565; box-shadow: 0 8px 18px #0006; }
+  .nav-ready .main-nav a { min-height: 44px; padding: 10px 12px; }
+}
+@media (max-width: 768px) {
+  body { padding: 0 10px; }
+  .main-content { margin: 16px auto; padding: 14px; }
+  .table-container { width: 100%; max-width: 100%; margin: 20px 0; }
+  h1 { font-size: clamp(1.5rem, 6vw, 2rem); overflow-wrap: anywhere; }
+  .os-builder, .trend-card, .builder-controls, .builder-preview { min-width: 0; }
+  .builder-controls, .builder-preview, .trend-card { padding: 14px; }
+  .prediction-details, .os-prediction-card { min-width: 0; overflow-wrap: anywhere; }
+  .table-container { min-width: 0; }
+  .recommendation-cards { grid-template-columns: minmax(0, 1fr); }
+  .timeline-content { max-width: 100%; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
