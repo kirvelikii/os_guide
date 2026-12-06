@@ -318,25 +318,25 @@
     <header>
         <div class="header-container">
             <div class="logo">
-                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" alt="">
                 <span>OS Guide</span>
             </div>
             
-            <nav class="main-nav">
+            <button type="button" class="mobile-menu-toggle" aria-controls="site-navigation" aria-expanded="false" aria-label="Открыть меню">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            
+            <nav class="main-nav" id="site-navigation" aria-label="Основная навигация">
                 <ul>
-                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="index.html" class="active" aria-current="page">Главная</a></li>
                     <li><a href="history.html">История</a></li>
                     <li><a href="technologies.html">Технологии</a></li>
                     <li><a href="comparison.html">Сравнение</a></li>
                     <li><a href="future.html">Будущее</a></li>
                 </ul>
             </nav>
-            
-            <div class="mobile-menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
         </div>
     </header>
     

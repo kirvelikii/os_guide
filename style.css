@@ -1816,3 +1816,36 @@ table tr:hover {
     color: white;
     animation: loadingDots 1.5s infinite;
 }
+/* Общая доступная навигация */
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+.main-nav ul { gap: clamp(4px, 1.4vw, 25px); }
+.main-nav a { display: block; padding: 8px 10px; white-space: nowrap; }
+.main-nav a[aria-current="page"] { background: var(--dark-bg); color: #fff; text-shadow: none; }
+.main-nav a:focus-visible, .mobile-menu-toggle:focus-visible {
+    outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 5px #17232d;
+}
+.mobile-menu-toggle {
+    display: none; width: 44px; height: 44px; padding: 8px;
+    align-items: center; justify-content: center; flex-shrink: 0;
+    border: 1px solid var(--neon-green); border-radius: 6px; background: var(--dark-bg);
+}
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 960px) {
+    .header-container { flex-wrap: wrap; padding: 0 12px; gap: 8px; }
+    .main-nav { width: 100%; }
+    .main-nav ul { display: flex; position: static; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--dark-bg); border-radius: 8px; }
+    .main-nav a { color: #fff; text-shadow: none; white-space: normal; }
+    .main-nav a[aria-current="page"] { color: var(--neon-green); background: #17232d; }
+    .nav-ready .mobile-menu-toggle { display: flex; margin-left: auto; }
+    .nav-ready .main-nav { position: absolute; top: 100%; left: 0; right: 0; width: auto; }
+    .nav-ready .main-nav ul { display: none; flex-direction: column; flex-wrap: nowrap; padding: 12px; max-height: 65vh; overflow-y: auto; }
+    .nav-ready .main-nav.active ul { display: flex; }
+    .nav-ready .main-nav a { min-height: 44px; padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    header, header .logo { animation: none; }
+    .main-nav a, .main-nav a::before, .mobile-menu-toggle span { transition: none; }
+}
